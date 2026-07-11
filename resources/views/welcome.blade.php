@@ -212,7 +212,7 @@
             background: rgba(9, 9, 11, 0.4);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 14px 16px 14px 46px;
+            padding: 14px 46px 14px 46px;
             color: white;
             font-size: 15px;
             outline: none;
@@ -222,6 +222,28 @@
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
             background: rgba(9, 9, 11, 0.6);
+        }
+
+        /* Password Eye Toggle Button */
+        .password-toggle-btn {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+            padding: 4px;
+        }
+
+        .password-toggle-btn:hover {
+            color: white;
         }
 
         /* Button Styling */
@@ -462,6 +484,45 @@
         .footer a:hover {
             text-decoration: underline;
         }
+
+        /* Desktop and Mobile Responsive Styles */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 28px 20px;
+                border-radius: 20px;
+            }
+            .brand {
+                margin-bottom: 20px;
+            }
+            .header-meta {
+                margin-bottom: 24px;
+            }
+            .header-meta h2 {
+                font-size: 18px;
+            }
+            .form-control {
+                padding: 12px 38px 12px 38px;
+                font-size: 14px;
+            }
+            .input-icon {
+                left: 12px;
+                font-size: 14px;
+            }
+            .password-toggle-btn {
+                right: 12px;
+                font-size: 14px;
+            }
+            .btn {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+            .demo-badge {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+                text-align: center;
+            }
+        }
     </style>
 </head>
 <body>
@@ -523,6 +584,9 @@
                                 placeholder="••••••••"
                                 autocomplete="current-password"
                             >
+                            <button type="button" id="toggle-password" class="password-toggle-btn" aria-label="Toggle password visibility">
+                                <i class="fa-regular fa-eye-slash"></i>
+                            </button>
                         </div>
                     </div>
 
@@ -586,6 +650,7 @@
         const loginForm = document.getElementById('login-form');
         const emailInput = document.getElementById('email');
         const passwordInput = document.getElementById('password');
+        const togglePasswordBtn = document.getElementById('toggle-password');
         const submitBtn = document.getElementById('submit-btn');
         const btnSpinner = document.getElementById('btn-spinner');
         
@@ -608,6 +673,20 @@
             passwordInput.value = 'password123';
             hideAlert();
         }
+
+        // Toggle Password Eye Icon Functionality
+        togglePasswordBtn.addEventListener('click', () => {
+            const currentType = passwordInput.getAttribute('type');
+            const targetType = currentType === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', targetType);
+            
+            const icon = togglePasswordBtn.querySelector('i');
+            if (targetType === 'password') {
+                icon.className = 'fa-regular fa-eye-slash';
+            } else {
+                icon.className = 'fa-regular fa-eye';
+            }
+        });
 
         function showAlert(message, type = 'danger') {
             alertBanner.className = `alert alert-${type}`;
@@ -697,6 +776,10 @@
         function resetForm() {
             emailInput.value = '';
             passwordInput.value = '';
+            // Reset eye toggle icon to slash on reset
+            passwordInput.setAttribute('type', 'password');
+            togglePasswordBtn.querySelector('i').className = 'fa-regular fa-eye-slash';
+            
             successView.style.display = 'none';
             loginView.style.display = 'block';
             hideAlert();
